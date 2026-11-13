@@ -134,5 +134,9 @@ footer p{
         gap: 10 px;
         padding: 15px 20px;
     }
+    nav ul {flex-wrap:wrap;
+        justify-content: center;
+        gap: 12px 18px;
 }
-
+    section{padding: 30px 18px;}
+}
