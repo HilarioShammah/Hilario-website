@@ -125,8 +125,22 @@ footer{
     text-align:center;
     font-size:0.9rem;
 }
-footer p{
-    margin:5px 0;}
+footer div {
+    flex: 1 1 220px;
+}
+
+footer h3 {
+    margin-top: 0;
+    color: #FFFAF3;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+    color: #FFFAF3;
+}
 
 @media(max-width: 200px) {
     header {
