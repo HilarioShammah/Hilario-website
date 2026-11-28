@@ -5,12 +5,17 @@
     --teal:#2A9DB5;
     --navy: #12294D;
     --white:#F7FBFF;
+    --forline:#d5e6ee;
+    --forbox:#ffffff;
+
+
 
 }
 
-* {
-    box-sizing: inherit;
+*, *::before, *::after {
+    box-sizing: border-box;
 }
+
 html {scroll-behavior: smooth;
     scroll-padding-top: 70px;
 }
@@ -93,10 +98,8 @@ header {
 .hero {
     position: relative;
     overflow: hidden;
-    gap:30px;
-    justify-content:space-between;
     max-width: none;
-    margin:0 0 30px 0;
+    margin:0;
     background-color:var(--navy);
     padding: 60px 40px;
     color:var(--white);
@@ -113,23 +116,13 @@ header {
 }
 
 .hero h1 {
-    margin-top: 0;
     font-size: clamp(2rem, 7vw, 4rem);
     color:var(--white);
     font-weight: 800;
-
+}
 .hero p {
     font-size: 1rem;
 }
-}
-.hero-text {
-    max-width: 560px;
-}
-.hero img{
-    max-width:100%;
-    height:auto;
-}
-
 
 /**navigation*/
 
@@ -151,13 +144,14 @@ nav a:hover{
 
 /*buttons*/
 
-.btn{
+.btn {
     display:inline-block;
     margin-top:15px;
-    padding:0.85rem 1rem;;
-    color:var(--white);
-    background-color:var(--navy);
-    font-weight:600;
+    padding:0.85rem 1rem;
+    color: var(--white);
+    background-color: var(--navy);
+    font:600 1rem "Poppins", sans-serif;
+    border: 0;
     border-radius: 99px;
     text-decoration:none;
     cursor: pointer;
@@ -165,16 +159,17 @@ nav a:hover{
 }
 
 .btn:hover{
-    transform: translate(-2px);
+    transform: translateY(-2px);
 }
 .hero .btn{
     color: #06233A;
     background-color:var(--teal);
 }
-
+.btn.ghost
 .hero .btn.ghost {
     background-color: transparent;
     color: var(--white);
+    border: 2px solid var(--white);
     margin-left: 0.6rem;
 }
 
@@ -196,6 +191,10 @@ nav a:hover{
 .card h3 {
     margin-top:0;
 }
+.card h3 a{
+    color: inherit;
+    text-decoration:var(--teal)
+}
 
 .card img {
     display: block;
@@ -204,16 +203,79 @@ nav a:hover{
     object-fit: cover;
     margin-bottom: 15px;
     border-radius: 10px;
+} 
+.card img.contain {
+    object-fit:contain;
+    background-color:var(--navy)
 }
 
+/*about*/
+.about img{
+    float:right;
+    width:20%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 15px;
+    margin: 0 0 15px 25px;
+}
+
+.about p{
+    max-width: none;
+}
+
+/*sizes*/
+.sizes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    align-items: end;
+    gap: 1rem;
+    margin: 1rem 0 0.8rem;
+}
+.size {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 1.5rem 1rem;
+    background-color: var(--forbox);
+    border: var(--forline);
+    border-radius: 30px;
+    box-shadow: 0 10px rgba(0, 0, 0, 0.25);
+    
+}
+.size.img {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.25));
+    transition: transform 0.5s;
+}
+.size-price {
+    font: 800 1.6rem;
+    color: var(--hd);
+}
+.weight {
+    color: var(--teal);
+    font-weight: 600;
+}
+
+.size h3{
+    margin: 1rem 0 0;
+}
+
+.size p {
+    margin: 0;
+}
+
+
+/*footer*/
 footer{
     display:flex;
     flex-wrap:wrap;
     gap: 30px 60px;
     padding: 45px 40px 20px 40px;
-    background-color: #3b2314;
-    color:#F7FBFF;
-    text-align:left;
+    background-color:var(--navy);
+    color:var(--white);
+    font-size: 0.90rem;
 }
 footer div {
     flex: 1 1 220px;
@@ -221,65 +283,25 @@ footer div {
 footer h3 {
     color: #FFFAF3;
     font-size: 1.2rem;
-    margin: 0 0 15px 0;
 }
 
 footer p {
     margin: 5px 0;
 }
 
-footer a {
-    transition: color 0.2s ease;
-    color: #FFFAF3;
-}
-
 footer a:hover {
-    color: #2a9db5;
+    color: #8fdbe9;
 }
 footer > p {
     flex: 1 1 100%;
     text-align: center;
-    margin: 0;
     padding-top: 12px;
     border-top: 1px solid rgba(247, 251, 255, 0.25);
     font-size: 0.85rem;
     opacity: 0.85;
-}
-footer div {
-    flex: 1 1 220px;
+    max-width: none;
 }
 
-footer h3 {
-    margin-top: 0;
-    color: #FFFAF3;
-}
-
-footer p {
-    margin: 5px 0;
-}
-
-footer a {
-    color: #FFFAF3;
-}
-
-@media(max-width: 200px) {
-    header {
-        flex-direction: column;
-        gap: 10 px;
-        padding: 15px 20px;
-    }
-    nav ul {flex-wrap:wrap;
-        justify-content: center;
-        gap: 12px 18px;
-}
-    section{padding: 30px 18px;}
-
-    .hero{flex-direction: column;
-        padding: 40px 20px
-    }
-
-    .hero h1{font-size: 2.1rem;}
-}
 
 @media (max-width: 768px) {
     header {
