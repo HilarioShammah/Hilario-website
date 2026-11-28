@@ -1,5 +1,18 @@
+:root {
+    --hd:#12294D;
+    --bg:#F7FBFF;
+    --ink:#3B2314;
+    --teal:#2A9DB5;
+    --navy: #12294D;
+    --white:#F7FBFF;
+
+}
+
 * {
-    box-sizing: border-box;
+    box-sizing: inherit;
+}
+html {scroll-behavior: smooth;
+    scroll-padding-top: 70px;
 }
 .about img {
     float: right;
@@ -14,59 +27,100 @@ body {
     margin: 0;
     font-family: "Poppins", sans-serif;
     line-height: 1.6;
-    background-color: #F7FBFF;
-    color: #3B2314;
+    background:var(--bg);
+    color:var(--ink);
 }
 
 h1, h2, h3 {
-    font-family: "Playfair Display", serif;
-    color: #12294D;
+    font-family: "Playfair Display",serif, Georgia;
+    color:var(--hd);
+    line-height: 1.15;
+    margin:0 0 .5em;
+}
+
+h2 {
+    font-size:clamp(1.9rem,4vw,2.6rem);
+}
+
+p{
+    max-width: 62ch;
+}
+
+/* this - inherit*/
+a{
+    color: inherit;
+}
+
+:focus-visible {
+    outline:3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+.wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
 }
 
 section {
-    padding: 50px 40px;
-    max-width: 1000px;
-    margin: 0 auto 30px auto;
+    padding: 4.5rem 0;
 }
 
 header {
+    position:sticky;
+    top:0;
+    z-index: 20;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
+    min-height: 50px;
     padding: 15px 40px;
-    background-color: #12294D;
+    background-color:var(--navy);
 }
 
 .brand {
     display:flex;
     align-items: center;
-    color:#F7FBFF;
+    color:var(--white);
     gap:10px;
     font-family:"Playfair Display", serif;
-    font-size:1.3rem;
+    font: size 1.15em;
     font-weight:800;
 }
 
+/**hero-shark*/
 
 .hero {
-    display: flex;
-    align-items: center;
+    position: relative;
+    overflow: hidden;
     gap:30px;
     justify-content:space-between;
     max-width: none;
     margin:0 0 30px 0;
-    background-color:#12294D;
+    background-color:var(--navy);
     padding: 60px 40px;
-    color:#F7FBFF;
+    color:var(--white);
 
+}
+
+.hero.wrap{
+    position: relative;
+    z-index: 2;
+    display:grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 2rem;
+    align-items: center;
 }
 
 .hero h1 {
     margin-top: 0;
-    font-size: 3rem;
-    color:#F7FBFF;
+    font-size: clamp(2rem, 7vw, 4rem);
+    color:var(--white);
+    font-weight: 800;
 
+.hero p {
+    font-size: 1rem;
+}
 }
 .hero-text {
     max-width: 560px;
@@ -76,44 +130,60 @@ header {
     height:auto;
 }
 
+
+/**navigation*/
+
 nav ul {
     display : flex;
-    gap: 25px;
+    gap: 1.4rem;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 nav a{
-    border-bottom: 2px solid transparent;
-    color:#F7FBFF;
+    color:var(--white);
     text-decoration: none;
-    padding: 6px 0;
+    font-size: 0.92rem;
 }
 nav a:hover{
-    color: #2a9db5;
-    border-bottom: 2px solid #2a9db5;
-
+    color: #8fdbe9;
 }
+
+/*buttons*/
+
 .btn{
     display:inline-block;
     margin-top:15px;
-    padding:14px 32px;
-    color:#06233A;
-    background-color:#2a9db5;
+    padding:0.85rem 1rem;;
+    color:var(--white);
+    background-color:var(--navy);
     font-weight:600;
-    border-radius: 30px;
+    border-radius: 99px;
     text-decoration:none;
+    cursor: pointer;
+    transition: transform 0.2s;
 }
 
 .btn:hover{
-    background-color:#f7fbff;
+    transform: translate(-2px);
+}
+.hero .btn{
+    color: #06233A;
+    background-color:var(--teal);
 }
 
+.hero .btn.ghost {
+    background-color: transparent;
+    color: var(--white);
+    margin-left: 0.6rem;
+}
+
+/*cards*/
 
 .cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 1.2rem;
 }
 .card {
     flex: 1 1 280px;
@@ -126,6 +196,7 @@ nav a:hover{
 .card h3 {
     margin-top:0;
 }
+
 .card img {
     display: block;
     width: 100%;
