@@ -1,6 +1,14 @@
 * {
     box-sizing: border-box;
 }
+.about img {
+    float: right;
+    width: 40%;
+    max-width: 380px;
+    height: auto;
+    margin: 0 0 15px 25px;
+    border-radius: 16px;
+}
 
 body {
     margin: 0;
@@ -118,6 +126,14 @@ nav a:hover{
 .card h3 {
     margin-top:0;
 }
+.card img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
 
 footer{
     display:flex;
@@ -214,5 +230,11 @@ footer a {
     }
     .hero h1 {
         font-size: 2.1rem;
+    }
+    .about img {
+        float: none;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 15px 0;
     }
 }
