@@ -19,23 +19,23 @@
              <span>Gentle Giant Chocolate Co.</span>
         </div>
 
-        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"></button>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
         
          <nav>
               <ul>
                    <li><a href ="index.html">Home</a></li>
-                   <li><a href="#">The Gentle Giant Bar</a></li>
-                   <li><a href="#">Our Ocean Story</a></li>
-                   <li><a href="#">Where to Buy</a></li>
-                   <li><a href="#">Order</a></li>
-                   <li><a href="#">Contact</a></li>
+                   <li><a href="#bar">The Gentle Giant Bar</a></li>
+                   <li><a href="#story">Our Ocean Story</a></li>
+                   <li><a href="#stores">Where to Buy</a></li>
+                   <li><a href="#order">Order</a></li>
+                   <li><a href="#contact">Contact</a></li>
               </ul>
          </nav>
     </header>
 
 
      <main>
-          <section class="hero">
+          <section class="hero" id="home">
                <div class="wrap">
                <div class="hero-text">
                <h1>Meet the gentle giant of your snack drawer.</h1>
@@ -50,12 +50,12 @@
           </section>
           
           <section class="facts">
-               <div class="fact"><strong>45g</strong><span>Chocolate Bar</span></div>
+               <div class="fact"><strong>45g</strong><span>Milk Chocolate Bar</span></div>
                <div class="fact"><strong>Sea Salt Caramel</strong><span>in every center</span></div>
                <div class="fact"><strong>About ₱45</strong>per bar<span></div>
           </section>
 
-          <section class="about">
+          <section class="about" id="about">
                <h2>About Gentle Giant</h2>
                <img src="images/whale shark.avif" alt="A whale shark swimming through blue ocean water" width="600" height="400">
                <p>Gentle Giant Chocolate Co. is a Philippine chocolate startup with  one flagship product: the Gentle Giant Bar. It is a 45 g milk chocolate bar with a smooth sea salt caramel center,topped with 
@@ -64,7 +64,7 @@
           </section>
                
 
-     <section class= "highlights">
+     <section class= "highlights" id="features">
                <h2>Key Features</h2>
                <div class="cards">
                     <div class="card">
@@ -97,29 +97,52 @@
      </section>
      </main>
 
-     <section>
+     <section id="bar">
+          <div class="grid2">
+               <div>                      
+                       <h2>One bar, made well.</h2>
+                    <p>Smooth milk chocolate wraps a sea salt caramel center. White chocolate spots copy the whale shark's pattern, so every piece looks like a small piece of the sea.</p>
+                    <ul class="chips"><li>45 g</li><li>Milk chocolate</li><li>Sea salt caramel center</li><li>Local cacao</li></ul>
+               </div>
+               <div class="panel">                     
+                        <p class="price">&#8369;45</p>
+                         <table>
+                              <tr><th>Details</th><th>Per bar</th></tr>
+                              <tr><td>Size</td><td>45 g</td></tr>
+                              <tr><td>Ingredients</td><td>Cacao, milk, sugar, caramel, sea salt, white chocolate</td></tr>
+                              <tr><td>Energy</td><td>__ kcal (from label)</td></tr>
+                              <tr><td>Fat</td><td>__ g (from label)</td></tr>
+                              <tr><td>Carbohydrates</td><td>__ g (from label)</td></tr>
+                              <tr><td>Sugars</td><td>__ g (from label)</td></tr>
+                              <tr><td>Protein</td><td>__ g (from label)</td></tr>
+                              <tr><td>Sodium</td><td>__ mg (from label)</td></tr>
+                    </table>
+                    <small>Nutrition values will come from the printed label before launch.</small>                    </div>
+             </div>
+     </section>
+
+     <section id="sizes">
           <h2>Choose your Ideal size</h2>
           <p>From a Poket Treat to a bar for the whole family.  Same smooth mil chocolate and sesa salt caramel center.</p>
           <div class="sizes">
                <article class="size">
-                    <img class=" " src="images/gentle-giant-bar.svg" alt="">
-                    <h3>Mini</h3><p class="weight">20g</p><p class="size-price">20</p>
+                    <img class=" " src="images/gentle-giant-bar.svg" alt="Mini Gentle Giant bar, 20 g" width="110">
+                    <h3>Mini</h3><p class="weight">20g</p><p class="size-price">&#8369;20</p>
                     <a class="btn" href=" " data-size="mini">Order Mini</a>
+               <article class="size">
+                    <img class="s-classic" src="images/" alt="Classic Gentle Giant bar, 45 g" width="190">
+                    <h3>Classic</h3><p class="weight">45 g</p><p class="size-price">&#8369;45</p>
+                    <a class="btn" href="#order" data-size="classic">Order Classic</a>
                </article>
                <article class="size">
-                    <img class=" " src="images/logo.svg" alt="">
-                    <h3>Mini</h3><p class="weight">20g</p><p class="size-price">20</p>
-                    <a class="btn" href=" " data-size="mini">Order Mini</a>
+                    <img class="s-share" src="images/" alt="Share size Gentle Giant bar, 90 g" width="260">
+                    <h3>Share</h3><p class="weight">90 g</p><p class="size-price">&#8369;85</p>                         
+                    <a class="btn" href="#order" data-size="share">Order Share</a>
                </article>
                <article class="size">
-                    <img class=" " src="images/" alt="">
-                    <h3>Mini</h3><p class="weight">20g</p><p class="size-price">20</p>
-                    <a class="btn" href=" " data-size="mini">Order Mini</a>
-               </article>
-               <article class="size">
-                    <img class=" " src="images/" alt="">
-                    <h3>Mini</h3><p class="weight">20g</p><p class="size-price">20</p>
-                    <a class="btn" href=" " data-size="mini">Order Mini</a>
+                    <img class="s-family" src="images/" alt="Family size Gentle Giant bar, 180 g" width="330">
+                    <h3>Family</h3><p class="weight">180 g</p><p class="size-price">&#8369;160</p>
+                    <a class="btn" href="#order" data-size="family">Order Family</a>
                </article>
           </div>
           <small>Proposed sizes. Mini, Share and Family prices are placeholders until confirmed; the Classic 45 g bar is about 45.</small>
@@ -127,7 +150,7 @@
 
      <svg class="divider to-navy" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 70 480 -10 720 25s480 40 720 0V60H0Z"/></svg>
 
-     <section class="story">
+     <section class="story" id="story">
           <div class="grid2">
                <div>
                     <h2>Our Ocean Story</h2>
@@ -141,7 +164,7 @@
           </div>
      </section>
 
-     <section>
+     <section id="reviews">
                <h2>Share your bite</h2>
                <div class="cards">
                     <div class="card"><p>"Sweet, salty, and the spots are so cute. I bought three for my classmates."</p><small>Sample review, Student</small></div>
@@ -158,7 +181,7 @@
                <small>Customer photos will replace these tiles after launch.</small>
           </section>
 
-          <section >
+          <section id="stores" >
                <h2>Where to Buy</h2>
                <p>Find the bar at these selected supermarkets and shops.</p>
                <ul class="stores">
@@ -167,18 +190,56 @@
                <small>Store names will be replaced with the final retail partner list.</small>
           </section>
 
-          <section>
+          <section id="order">
+               <div class="grid2">
+                    <div>
+                         <h2>Order or ask about bulk</h2>
+                         <p>Single bars, gift bundles, or bulk orders for shops, schools and offices. Send the form and we will reply with price and delivery details.</p>
+                    </div>
+                    <form id="order-form" novalidate>
+                         <p id="order-ok" role="status">Thank you! Your order request was received.</p>
+                         <label>Name <input id="name" type="text"><span class="err" id="name-err"></span></label>
+                         <label>Email <input id="email" type="email"><span class="err" id="email-err"></span></label>
+                         <label>Request type
+                              <select id="type"><option>Single order</option><option>Gift bundle</option><option>Bulk order</option></select>
+                         </label>
+                         <label>Bar size
+                              <select id="size">
+                                   <option value="mini" data-price="20">Mini 20 g, &#8369;20</option>
+                                   <option value="classic" data-price="45" selected>Classic 45 g, &#8369;45</option>
+                                   <option value="share" data-price="85">Share 90 g, &#8369;85</option>
+                                   <option value="family" data-price="160">Family 180 g, &#8369;160</option>
+                              </select>
+                         </label>
+                         <label>Number of bars <input id="qty" type="number" min="1" value="1"><span class="err" id="qty-err"></span></label>
+                         <label class="full">Message (optional) <textarea id="message" rows="4"></textarea></label>
+                         <p id="total">Estimated total: &#8369;45</p>
+                         <button class="btn" type="submit">Send order request</button>
+                    </form>
+               </div>
+          </section>
+     </main>
 
-     <footer>
+<button id="topBtn" aria-label="Back to top">&#8593;</button>
+
+      <footer id="contact">
                 <div>
                     <h3>Contact</h3>
-                    <p>Email: <a href="mailto:officialshammahilario@gmail.com">GentleGiantBar@gmail.com</a></p>
-                    <p><a href="#">Facebook</a></p>
+                    <p>Email: <a href="mailto:GentleGiantBar@gmail.com">GentleGiantBar@gmail.com</a></p>
+                    <p class="social">
+                         <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M14 8V6.5c0-.7.2-1 1-1h2V2h-3c-3 0-4.2 1.7-4.2 4.2V8H7.5v3.5h2.3V22H14V11.5h2.8L17.3 8Z"/></svg></a>
+                         <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+                    </p>
+                    <form id="news-form" class="news" novalidate>
+                         <input id="news-email" type="email" placeholder="Your email" aria-label="Newsletter email">
+                         <button class="btn" type="submit">Sign up</button>
+                    </form>
+                    <p id="news-msg" role="status"></p>
                 </div>
                 <div class="foot">
                     <h3>Explore</h3>
-                    <p><a href="index.html">Home</a> | <a href="#">Menu</a> | <a href="#">Sharks</a></p>
-                    <p><a href="#">Gallery</a> | <a href="#about">About Us</a></p>
+                    <p><a href="index.html">Home</a> | <a href="#bar">The Bar</a> | <a href="#story">Our Ocean Story</a></p>
+                    <p><a href="#stores">Where to Buy</a> | <a href="#about">About Us</a></p>
                 </div>
 
           <p>&copy; 2026 Gentle Giant Chocolate Co. Website Developed by Hilario, Shammah D. Hilario</p>
