@@ -43,9 +43,8 @@
                <a href="#" class="btn">Order Now</a>
                <a href="#" class="btn ghost">Find a Store</a>
                </div>
-               <svg class="bar" role="img" aria-label="Gentle Giant Bar, a milk chocolate bar with white whale shark spots" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 320"><rect x="20" y="10" width="180" height="300" rx="26" fill="#3B2314"/><g fill="#4c2f1c"><rect x="32" y="22" width="76" height="86" rx="12"/><rect x="112" y="22" width="76" height="86" rx="12"/><rect x="32" y="118" width="76" height="86" rx="12"/><rect x="112" y="118" width="76" height="86" rx="12"/></g>
-                    <path d="M20 214h180v70a26 26 0 0 1-26 26H46a26 26 0 0 1-26-26Z" fill="#12294D"/><path d="M20 214 60 226 100 212 140 228 200 214v14L140 244 100 228 60 242 20 228Z" fill="#c98a3d"/><g class="spots" fill="#F7FBFF"><circle cx="60" cy="48" r="7"/><circle cx="92" cy="80" r="5"/><circle cx="140" cy="46" r="6"/><circle cx="165" cy="84" r="7"/><circle cx="58" cy="150" r="6"/><circle cx="96" cy="176" r="7"/><circle cx="140" cy="146" r="5"/><circle cx="168" cy="180" r="6"/></g><text x="110" y="276" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="22" fill="#F7FBFF">Gentle Giant</text></svg>
-               </div>   
+               <img class="bar" src="images/gentle-giant-bar-painterly.svg" alt="Gentle Giant Bar, a milk chocolate bar with white whale shark spots" width="340">
+          </div>   
                 <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path class="teal" d="M0 30C240 0 480 60 720 40S1200 0 1440 25V70H0Z"/><path class="bgfill" d="M0 48C260 20 520 64 760 50S1220 24 1440 44V70H0Z"/></svg>
           </section>
           
@@ -68,29 +67,29 @@
                <h2>Key Features</h2>
                <div class="cards">
                     <div class="card">
-                         <img class="contain" src="images/gentle-giant-bar.svg" alt="Close-up of the Gentle Giant bar with white whale shark spots" width="400" height="240">      
-               <h3><a href="">Product Details</a></h3>
+                         <img class="contain" src="images/gentle-giant-bar-painterly.svg" alt="Close-up of the Gentle Giant bar with white whale shark spots" width="400" height="240">      
+               <h3><a href="#bar">Product Details</a></h3>
                     <p>See the ingredients, nutrition facts, size and price in one place.</p>
                </div>
                <div class="card">
-                    <img src="images/gift.jpg" alt="Gift bundle of Gentle Giant Bars tied with a ribbon" width="400" height="240">
-                    <h3><a href=" ">Order and Bulk Inquiry</a></h3>
+                    <img src="images/gift-painterly.svg" alt="Gift bundle of Gentle Giant Bars tied with a ribbon" width="400" height="240">
+                    <h3><a href="#order">Order and Bulk Inquiry</a></h3>
                     <p>Order single bars, gift bundles or bulk packs with one simple form.</p>
                </div>
 
                <div class="card">
                     <img src="images/cacao.jpg" alt="A cacao pod, the source of the chocolate" width="400" height="240">
-                    <h3><a href=" ">Our Ocean Story.</a></h3>
+                    <h3><a href="#story">Our Ocean Story.</a></h3>
                     <p>Learn where the cacao comes from and why the whale shark is our mascot.</p>
                </div>
                <div class="card">
                     <img src="images/location.jpg"  alt="Map pin showing where to find the bar" width="400" height="240">
-                    <h3><a href=" ">Store Locator</a></h3>
+                    <h3><a href="#stores">Store Locator</a></h3>
                     <p>Find the supermarkets and shops that carry the Gentle Giant Bar.</p>
                </div>
                <div class="card">
                     <img src="images/WhaleShark.jpg" alt="Whale shark swimming in the sea" width="400" height="240">
-                    <h3><a href=" ">Conservation Corner</a></h3>
+                    <h3><a href="#story">Conservation Corner</a></h3>
                     <p>Enjoy whale shark facts and see how each sale supports marine conservation.</p>
                </div>
           </div>
@@ -104,18 +103,24 @@
                     <p>Smooth milk chocolate wraps a sea salt caramel center. White chocolate spots copy the whale shark's pattern, so every piece looks like a small piece of the sea.</p>
                     <ul class="chips"><li>45 g</li><li>Milk chocolate</li><li>Sea salt caramel center</li><li>Local cacao</li></ul>
                </div>
-               <div class="panel">                     
+               <div class="panel">
+                     <div class="size-picker" role="group" aria-label="Choose a bar size">
+                        <button type="button" class="pick" data-size="mini" aria-pressed="false">Mini</button>
+                        <button type="button" class="pick active" data-size="classic" aria-pressed="true">Classic</button>
+                        <button type="button" class="pick" data-size="share" aria-pressed="false">Share</button>
+                         <button type="button" class="pick" data-size="family" aria-pressed="false">Family</button>
+                    </div>                     
                         <p class="price">&#8369;45</p>
-                         <table>
-                              <tr><th>Details</th><th>Per bar</th></tr>
-                              <tr><td>Size</td><td>45 g</td></tr>
+                         <table aria-live="polite">
+                              <tr><th>Details</th><th id="bar-col">Per Classic bar</th></tr>
+                              <tr><td>Size</td><td id="n-size">45 g</td></tr>
                               <tr><td>Ingredients</td><td>Cacao, milk, sugar, caramel, sea salt, white chocolate</td></tr>
-                              <tr><td>Energy</td><td>__ kcal (from label)</td></tr>
-                              <tr><td>Fat</td><td>__ g (from label)</td></tr>
-                              <tr><td>Carbohydrates</td><td>__ g (from label)</td></tr>
-                              <tr><td>Sugars</td><td>__ g (from label)</td></tr>
-                              <tr><td>Protein</td><td>__ g (from label)</td></tr>
-                              <tr><td>Sodium</td><td>__ mg (from label)</td></tr>
+                              <tr><td>Energy</td><td id="n-kcal">235 kcal</td></tr>
+                              <tr><td>Fat</td><td id="n-fat">12 g</td></tr>
+                              <tr><td>Carbohydrates</td><td id="n-carbs">28 g</td></tr>
+                              <tr><td>Sugars</td><td id="n-sugars">25 g</td></tr>
+                              <tr><td>Protein</td><td id="n-protein">3 g</td></tr>
+                              <tr><td>Sodium</td><td id="n-sodium">70 mg</td></tr>
                     </table>
                     <small>Nutrition values will come from the printed label before launch.</small>                    </div>
              </div>
@@ -126,21 +131,22 @@
           <p>From a Poket Treat to a bar for the whole family.  Same smooth mil chocolate and sesa salt caramel center.</p>
           <div class="sizes">
                <article class="size">
-                    <img class=" " src="images/gentle-giant-bar.svg" alt="Mini Gentle Giant bar, 20 g" width="110">
+                    <img class=" " src="images/bar-mini-painterly.svg" alt="Mini Gentle Giant bar, 20 g" width="110">
                     <h3>Mini</h3><p class="weight">20g</p><p class="size-price">&#8369;20</p>
                     <a class="btn" href=" " data-size="mini">Order Mini</a>
+               </article>  
                <article class="size">
-                    <img class="s-classic" src="images/" alt="Classic Gentle Giant bar, 45 g" width="190">
+                    <img class="s-classic" src="images/bar-classic-painterly.svg" alt="Classic Gentle Giant bar, 45 g" width="190">
                     <h3>Classic</h3><p class="weight">45 g</p><p class="size-price">&#8369;45</p>
                     <a class="btn" href="#order" data-size="classic">Order Classic</a>
                </article>
                <article class="size">
-                    <img class="s-share" src="images/" alt="Share size Gentle Giant bar, 90 g" width="260">
+                    <img class="s-share" src="images/bar-share-painterly.svg" alt="Share size Gentle Giant bar, 90 g" width="260">
                     <h3>Share</h3><p class="weight">90 g</p><p class="size-price">&#8369;85</p>                         
                     <a class="btn" href="#order" data-size="share">Order Share</a>
                </article>
                <article class="size">
-                    <img class="s-family" src="images/" alt="Family size Gentle Giant bar, 180 g" width="330">
+                    <img class="s-family" src="images/bar-family-painterly.svg" alt="Family size Gentle Giant bar, 180 g" width="330">
                     <h3>Family</h3><p class="weight">180 g</p><p class="size-price">&#8369;160</p>
                     <a class="btn" href="#order" data-size="family">Order Family</a>
                </article>
@@ -173,10 +179,10 @@
                </div>
                <h3 class="gallery-title">#ShareYourBite gallery</h3>
                <div class="gallery">
-                    <figure><span>--</span></figure>
-                    <figure><span>--</span></figure>
-                    <figure><span>--</span></figure>
-                    <figure><span>--</span></figure>
+                    <figure><img src="images/cacao.jpg" alt="A cacao pod from a local farm" width="300" height="300"><figcaption>Fresh from the farm</figcaption></figure>
+                    <figure><img src="images/WhaleShark.jpg" alt="A whale shark swimming in the sea" width="300" height="300"><figcaption>Our butanding mascot</figcaption></figure>
+                    <figure><img src="images/gift-painterly.svg" alt="Gentle Giant Bars tied as a gift" width="300" height="300"><figcaption>Gift-ready bundles</figcaption></figure>
+                    <figure><img src="images/bar-mini-painterly.svg" alt="A mini Gentle Giant bar" width="300" height="300"><figcaption>Pocket treat moments</figcaption></figure>
                </div>
                <small>Customer photos will replace these tiles after launch.</small>
           </section>
@@ -185,11 +191,39 @@
                <h2>Where to Buy</h2>
                <p>Find the bar at these selected supermarkets and shops.</p>
                <ul class="stores">
-                    <li>Partner supermarket 1</li><li>Partner supermarket 2</li>
+                    <li>SM Mall of Asia <span>Pasay, Metro Manila</span></li>
+                    <li>SM City North EDSA <span>Quezon City, Metro Manila</span></li>
+                    <li>Robinsons Galleria <span>Quezon City, Metro Manila</span></li>
+                    <li>Glorietta <span>Makati, Metro Manila</span></li>
+                    <li>SM City Baguio <span>Baguio City, Luzon</span></li>
+                    <li>SM City Cebu <span>Cebu City, Visayas</span></li>
+                    <li>Ayala Center Cebu <span>Cebu City, Visayas</span></li>
+                    <li>SM City Iloilo <span>Iloilo City, Visayas</span></li>
+                    <li>SM City Bacolod <span>Bacolod City, Visayas</span></li>
+                    <li>SM Lanang Premier <span>Davao City, Mindanao</span></li>
+                    <li>Limketkai Center <span>Cagayan de Oro, Mindanao</span></li>
+                    <li>SM CDO Downtown Premier <span>Cagayan de Oro, Mindanao</span></li>
+                    <li>Centrio Mall <span>Cagayan de Oro, Mindanao</span></li>
+                    <li>Gaisano Mall Malaybalay <span>Malaybalay City, Bukidnon</span></li>
+                    <li>Gaisano Valencia <span>Valencia City, Bukidnon</span></li>
+                    <li>Robinsons Place Valencia <span>Valencia City, Bukidnon</span></li>
+                    <li>NVM Mall <span>Valencia City, Bukidnon</span></li>
+                    <li>OTOP Hub Valencia <span>Hagkol, Valencia City, Bukidnon</span></li>
+                    <li>OTOP Hub Malaybalay <span>Navarette Sports Complex, Malaybalay City</span></li>
+                    <li>7-Eleven Sayre Highway <span>Don Carlos, Bukidnon</span></li>
+                    <li>7-Eleven South Poblacion <span>Maramag, Bukidnon</span></li>
+                    <li>7-Eleven Poblacion <span>Valencia City, Bukidnon</span></li>
+                    <li>Gaisano Grand Citygate Mall <span>Davao City, Mindanao</span></li>
+                    <li>Gaisano Grand Mall Tagum <span>Tagum City, Davao del Norte</span></li>
+                    <li>Gaisano Grand Mall Koronadal <span>Koronadal, South Cotabato</span></li>
+                    <li>KCC Mall of GenSan <span>General Santos City, Mindanao</span></li>
+                    <li>KCC Mall de Zamboanga <span>Zamboanga City, Mindanao</span></li>
+                    <li>Gaisano Mall of Davao <span>Davao City, Mindanao</span></li>
                </ul>
                <small>Store names will be replaced with the final retail partner list.</small>
           </section>
-
+     
+s
           <section id="order">
                <div class="grid2">
                     <div>
@@ -244,7 +278,7 @@
 
           <p>&copy; 2026 Gentle Giant Chocolate Co. Website Developed by Hilario, Shammah D. Hilario</p>
      </footer>
-
+          <script src="js/main.js"></script>
 </body>
 </html>
 
