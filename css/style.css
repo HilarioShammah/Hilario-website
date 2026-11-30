@@ -8,9 +8,7 @@
     --forline:#d5e6ee;
     --forbox:#ffffff;
     --gold: #c98a3d;
-
-
-
+    
 }
 
 *, *::before, *::after {
@@ -432,9 +430,7 @@ td:last-child, th:last-child {
     fill: var(--bg);
 }
 
-.divider.blue {
-    background-color: var(--hd);
-}
+
 
 
 

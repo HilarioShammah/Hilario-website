@@ -48,3 +48,94 @@
         });
     });
 })();
+
+
+const menuButton = document.querySelector(".menu-toggle");
+const navList = document.querySelector("nav ul");
+
+menuButton.addEventListener("click", function () {
+    const isOpen = navList.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", isOpen);
+});
+
+navList.addEventListener("click", function (event) {
+    if (event.target.tagName === "A") {
+        navList.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+    }
+});
+
+const topButton = document.getElementById("topBtn");
+
+window.addEventListener("scroll", function () {
+    if (window.scrollY > 400) {
+        topButton.classList.add("show");
+    } else {
+        topButton.classList.remove("show");
+    }
+});
+
+topButton.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+function isEmail(text) {
+    return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(text);
+}
+
+function showError(input, errorId, message) {
+    document.getElementById(errorId).textContent = message;
+    input.setAttribute("aria-invalid", message ? "true" : "false");
+    return message === "";
+}
+
+const orderForm = document.getElementById("order-form");
+const qtyInput = document.getElementById("qty");
+const sizeSelect = document.getElementById("size");
+
+function updateTotal() {
+    const price = parseInt(sizeSelect.selectedOptions[0].dataset.price, 10);
+    const qty = parseInt(qtyInput.value, 10);
+    const total = qty >= 1 ? qty * price : 0;
+    document.getElementById("total").textContent = "Estimated total: \u20B1" + total;
+}
+
+qtyInput.addEventListener("input", updateTotal);
+sizeSelect.addEventListener("change", updateTotal);
+
+document.querySelectorAll("[data-size]").forEach(function (button) {
+    button.addEventListener("click", function () {
+        sizeSelect.value = button.dataset.size;
+        updateTotal();
+    });
+});
+
+orderForm.addEventListener("submit", function (event) {
+    event.preventDefault(); // stop the page from reloading
+
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+
+    const nameOk = showError(nameInput, "name-err", nameInput.value.trim() ? "" : "Enter your name.");
+    const emailOk = showError(emailInput, "email-err", isEmail(emailInput.value.trim()) ? "" : "Enter a valid email address.");
+    const qtyOk = showError(qtyInput, "qty-err", parseInt(qtyInput.value, 10) >= 1 ? "" : "Enter at least 1 bar.");
+
+    if (nameOk && emailOk && qtyOk) {
+        document.getElementById("order-ok").style.display = "block";
+        orderForm.reset();
+        updateTotal();
+    }
+});
+
+document.getElementById("news-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const input = document.getElementById("news-email");
+    const message = document.getElementById("news-msg");
+
+    if (isEmail(input.value.trim())) {
+        message.textContent = "You are signed up. Thank you!";
+        input.value = "";
+    } else {
+        message.textContent = "Enter a valid email address.";
+    }
+});
