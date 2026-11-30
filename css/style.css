@@ -91,6 +91,21 @@ header {
 
 /**hero-shark*/
 
+.shark {
+    position: absolute;
+    top: 34px;
+    left: 0;
+    width: 230px;
+    opacity: 0.28;
+    z-index: 1;
+    pointer-events: none;
+    animation: glide 30s linear infinite;
+}
+@keyframes glide {
+    from { transform: translateX(110vw); }
+    to   { transform: translateX(-260px); }
+}
+
 .hero {
     position: relative;
     overflow: hidden;
