@@ -19,6 +19,7 @@ html {scroll-behavior: smooth;
     scroll-padding-top: 70px;
 }
 
+
 body {
     margin: 0;
     font-family: "Poppins", sans-serif;
@@ -106,6 +107,36 @@ header {
     to   { transform: translateX(-260px); }
 }
 
+.shark2 {
+    position: absolute;
+    top: 34px;
+    left: 0;
+    width: 230px;
+    opacity: 0.28;
+    z-index: 1;
+    pointer-events: none;
+    animation: glide-left2 20s linear infinite;
+}
+@keyframes glide-left2 {
+    from { transform: translateX(110vw); }
+    to   { transform: translateX(-300px); }
+}
+
+.shark-navy{
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 260px;
+    opacity: 0.35;
+    z-index: 0;
+    pointer-events: none;
+    animation: glide-right 20s linear infinite;
+}
+@keyframes glide-right {
+    to { transform: translateX(110vw); }
+    from  { transform: translateX(-300px); }
+}
+
 .highlights {
     position: relative;
     overflow: hidden;
@@ -131,20 +162,6 @@ header {
     z-index: 2;
 }
 
-.shark-navy{
-    position: absolute;
-    top: 20px;
-    left: 0;
-    width: 260px;
-    opacity: 0.35;
-    z-index: 0;
-    pointer-events: none;
-    animation: glide-right 20s linear infinite;
-}
-@keyframes glide-right {
-    to { transform: translateX(110vw); }
-    from  { transform: translateX(-300px); }
-}
 .hero {
     position: relative;
     overflow: hidden;
@@ -218,6 +235,26 @@ nav a{
 }
 nav a:hover{
     color: #8fdbe9;
+}
+
+[data-theme="dark"] {
+    --hd: #8fdbe9;
+    --bg: #0c1829;
+    --ink: #e9eef5;
+    --forline: #274261;
+    --forbox: #14263f;
+    --navy: #1d4577;
+}
+
+.theme-toggle {
+    background: none;
+    border: 1px solid var(--white);
+    border-radius: 99px;
+    color: var(--white);
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
 }
 
 .menu-toggle {
@@ -295,6 +332,23 @@ nav a:hover{
 
 .about p {
     max-width: none;
+}
+
+.facts-corner {
+    max-width: 900px;
+    margin: 2rem auto 0;
+    padding: 1.2rem 1.5rem;
+    background-color: var(--forbox);
+    border: 1px solid var(--forline);
+    border-radius: 20px;
+    color: var(--hd);
+}
+.facts-corner ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+.facts-corner li {
+    margin-bottom: 0.5rem;
 }
 
 /*cards*/
@@ -458,6 +512,19 @@ td:last-child, th:last-child {
 
 .size:hover img {
     transform: rotate(-4deg) scale(1.04);
+}
+#sizes {
+    position: relative;
+    overflow: hidden;
+    max-width: none;
+    padding-left: max(1.25rem, calc((100% - 1080px) / 2 + 1.25rem));
+    padding-right: max(1.25rem, calc((100% - 1080px) / 2 + 1.25rem));
+}
+
+
+#sizes > :not(.shark2) {
+    position: relative;
+    z-index: 2;
 }
 
                                         /*devider design*/
@@ -651,9 +718,24 @@ footer > p {
 
 @media (max-width: 768px) {
     header {
-        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        flex-flow: row wrap;
         gap: 10px;
         padding: 15px 20px;
+    }
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+    .brand span { font-size: 0.8rem; }
+    .brand img { width: 36px; height: 36px; }
+    header { gap: 8px; }
+    .theme-toggle { order: 1; padding: 0.25rem 0.5rem; margin-left: auto; }
+    .menu-toggle { order: 2; margin-left: 0; }
+    nav {
+        order: 3;
+        flex-basis: 100%;
     }
     nav ul {
         flex-wrap: wrap;
@@ -677,6 +759,7 @@ footer > p {
         margin: 0 0 15px 0;
     }
 }
+
 
 
 .bar-closeup {

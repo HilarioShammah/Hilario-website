@@ -49,6 +49,24 @@
     });
 })();
 
+const themeButton = document.querySelector(".theme-toggle");
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    themeButton.textContent = theme === "dark" ? "\u2600" : "\u263E";
+    themeButton.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+}
+
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
+applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+themeButton.addEventListener("click", function () {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+});
 
 const menuButton = document.querySelector(".menu-toggle");
 const navList = document.querySelector("nav ul");
@@ -56,6 +74,8 @@ const navList = document.querySelector("nav ul");
 menuButton.addEventListener("click", function () {
     const isOpen = navList.classList.toggle("open");
     menuButton.setAttribute("aria-expanded", isOpen);
+    menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu"); // CHANGED (Next Steps: hamburger fix)
+
 });
 
 navList.addEventListener("click", function (event) {
